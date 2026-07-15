@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111d"/>
+      <stop offset="100%" stop-color="#0b1e32"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26d0ff"/>
+      <stop offset="100%" stop-color="#2a6cff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M96 176C96 150.49 116.49 130 142 130H370C395.51 130 416 150.49 416 176V292C416 317.51 395.51 338 370 338H176L116 398V176Z" fill="url(#accent)" filter="url(#glow)"/>
+  <circle cx="380" cy="150" r="16" fill="#42ffb8" filter="url(#glow)" opacity="0.95"/>
+  <path d="M182 210H330" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+  <path d="M182 260H310" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.75"/>
+  <path d="M182 310H280" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.55"/>
+
+  <text x="50%" y="53%" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="100" font-weight="700">TSoM</text>
+  <text x="50%" y="70%" text-anchor="middle" fill="#c6f1ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="700">Chat</text>
+</svg>

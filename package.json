@@ -1,0 +1,102 @@
+{
+  "name": "tsom-chat",
+  "version": "1.0.0",
+  "description": "TSoM Chat - local peer-to-peer messaging, file transfer, and calls",
+  "author": "TSoM",
+  "main": "main/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n VITE,ELECTRON -c cyan,yellow \"vite --host 0.0.0.0\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "build": "vite build",
+    "dist": "vite build && electron-builder --mac zip",
+    "dist:mac": "vite build && electron-builder --mac zip",
+    "dist:mac:dmg": "vite build && electron-builder --mac dmg",
+    "dist:win": "vite build && electron-builder --win",
+    "dist:all": "vite build && electron-builder --mac zip --win"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^41.6.1",
+    "electron-builder": "^26.8.1",
+    "png-to-ico": "^3.0.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "^0.34.5",
+    "vite": "^7.3.3",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.tsomchat.app",
+    "productName": "TSoM-Chat-App",
+    "copyright": "Copyright © 2026 | Developed by Prem Chand",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "main/**/*",
+      "assets/**/*",
+      "public/**/*"
+    ],
+    "extraResources": [],
+    "mac": {
+      "category": "public.app-category.social-networking",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.icns",
+      "entitlements": "assets/entitlements.mac.plist",
+      "entitlementsInherit": "assets/entitlements.mac.plist",
+      "hardenedRuntime": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icons"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "dmg": {
+      "title": "TSoM-Chat-App",
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  }
+}
